@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "astro": "^7.5.2",
+    "jose": "^6.3.1",
+    "lucide-astro": "^0.556.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  },
+  "name": "descargaya",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.js"
+  }
+}

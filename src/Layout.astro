@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/manrope/index.css'
+import './site.css'
+import { Menu, MessageCircle, X } from 'lucide-astro'
+const {title, description = title, admin=false} = Astro.props
+const url = new URL(Astro.url.pathname, Astro.site)
+---
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  {admin && <meta name="robots" content="noindex,nofollow"/>}
+  <link rel="canonical" href={url}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={url}/>
+  <meta name="twitter:card" content="summary"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="43" height="43"/>Descarga<span>Ya</span></a>
+    <nav id="menu">
+      <a href="/#productos">Catálogo</a>
+      <a href="/#como-funciona">Cómo funciona</a>
+      <a href="/#faq">Preguntas frecuentes</a>
+    </nav>
+    <a class="contact" href="/#contacto"><MessageCircle size={18}/> Contacto</a>
+    <button id="toggle" aria-label="Menú" aria-controls="menu" aria-expanded="false"><Menu/><X/></button>
+  </div></header>
+  <main><slot/></main>
+  <footer><div class="wrap">
+    <div class="bar">
+      <a class="logo" href="/"><img src="/favicon.svg" alt="" width="38" height="38"/>Descarga<span>Ya</span></a>
+      <a href="/terminos.html">Términos y condiciones</a><a href="/privacidad.html">Privacidad</a><a href="/reembolsos.html">Reembolsos</a>
+    </div>
+    <div class="bar fine"><span>© {new Date().getFullYear()} DescargaYa · Comodoro Rivadavia, Chubut, Argentina</span><a href="/admin">Administración</a></div>
+  </div></footer>
+  <script>
+    const toggle=document.querySelector('#toggle')!
+    const menu=document.querySelector('#menu')!
+    function setOpen(open:boolean){
+      menu.classList.toggle('open',open)
+      toggle.setAttribute('aria-expanded',String(open))
+    }
+    document.addEventListener('click',e=>setOpen(toggle.contains(e.target as Node) && !menu.classList.contains('open')))
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.classList.contains('open')) {setOpen(false); (toggle as HTMLElement).focus()}})
+  </script>
+</body>
+</html>

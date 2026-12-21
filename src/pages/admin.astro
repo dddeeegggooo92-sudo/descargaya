@@ -1,0 +1,127 @@
+---
+import Layout from '../Layout.astro'
+import {ShieldCheck} from 'lucide-astro'
+---
+<Layout title="Administración | DescargaYa" admin>
+  <section class="admin">
+    <div class="eyebrow"><ShieldCheck size={18}/> Acceso restringido</div>
+    <h1>Administrar catálogo</h1>
+    <p id="status" role="status">Conectando con Google…</p>
+    <div id="login"></div>
+    <form hidden>
+      <div class="row">
+        <button type="button" class="plain" id="add">+ Agregar producto</button>
+        <button type="button" class="plain" id="exit">Cerrar sesión</button>
+      </div>
+      <div id="list"></div>
+      <button class="btn" type="submit">Publicar cambios</button>
+      <p id="result" role="status"></p>
+    </form>
+    <template>
+      <fieldset>
+        <label>Nombre<input required maxlength="90" name="name"/></label>
+        <label>Categoría<input required maxlength="30" name="category"/></label>
+        <label>Portada<select name="art">
+          <option value="ventas">Mi negocio</option><option value="recetas">Recetas</option>
+          <option value="libros">Biblioteca</option><option value="agenda">Agenda</option>
+        </select></label>
+        <label>Descripción<textarea required maxlength="400" rows="3" name="description"></textarea></label>
+        <button type="button" class="plain">Quitar producto</button>
+      </fieldset>
+    </template>
+  </section>
+</Layout>
+<style>
+  #login,#result{margin-top:20px}
+  fieldset{min-width:0;display:grid;gap:15px;padding:22px;border:1px solid var(--line);border-radius:16px;margin:20px 0;background:var(--ice)}
+  label{font-weight:700}
+  input,textarea,select{display:block;margin-top:5px;width:100%;border:1px solid #b7c9e0;padding:10px;border-radius:8px;background:white;font-weight:500}
+  fieldset button{justify-self:end;color:#aa2035}
+  button:disabled{opacity:.6}
+</style>
+<script>
+  const status=document.querySelector('#status')!
+  const result=document.querySelector('#result')!
+  const login=document.querySelector<HTMLElement>('#login')!
+  const form=document.querySelector('form')!
+  const list=document.querySelector('#list')!
+  const template=document.querySelector('template')!
+  const endpoint='/api/catalog'
+  let token=''
+  function add(product:Record<string,string>={}){
+    const row=template.content.firstElementChild!.cloneNode(true) as HTMLFieldSetElement
+    for(const field of row.querySelectorAll<HTMLInputElement>('[name]')){
+      if(product[field.name]) field.value=product[field.name]
+    }
+    row.querySelector('button')!.onclick=()=>{
+      if(confirm('¿Quitar este producto del catálogo al publicar?')) row.remove()
+    }
+    list.append(row)
+    return row
+  }
+  document.querySelector<HTMLButtonElement>('#add')!.onclick=()=>add().querySelector('input')!.focus()
+  const headers=()=>({Authorization:'Bearer '+token,'Content-Type':'application/json'})
+  async function start({credential}:{credential:string}){
+    token=credential
+    try{
+      const r=await fetch(endpoint,{headers:headers()})
+      if(!r.ok) throw Error()
+      const data=await r.json()
+      list.replaceChildren()
+      data.items.forEach(add)
+      form.hidden=false
+      login.hidden=true
+      status.textContent='Revisá los productos y publicá los cambios cuando estén listos.'
+    }catch{
+      token=''
+      status.textContent='No pudimos autorizar esta cuenta. Volvé a intentarlo con la cuenta administradora.'
+    }
+  }
+  document.querySelector<HTMLButtonElement>('#exit')!.onclick=()=>{
+    token=''
+    form.hidden=true
+    list.replaceChildren()
+    ;(window as any).google.accounts.id.disableAutoSelect()
+    location.replace('/admin')
+  }
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    const data=Array.from(list.children,row=>Object.fromEntries(
+      Array.from(row.querySelectorAll<HTMLInputElement>('[name]'),field=>[field.name,field.value.trim()])))
+    if(data.length>100 || data.some(p=>Object.values(p).includes(''))){
+      result.textContent='Completá todos los campos. El límite es de 100 productos.'
+      return
+    }
+    if(!data.length && !confirm('¿Publicar el catálogo vacío?')) return
+    const button=form.querySelector<HTMLButtonElement>('[type=submit]')!
+    button.disabled=true
+    result.textContent='Publicando…'
+    try{
+      const r=await fetch(endpoint,{method:'PUT',headers:headers(),body:JSON.stringify(data)})
+      if(r.status===403) {
+        login.hidden=false
+        status.textContent='Tu sesión venció. Copiá tus cambios antes de volver a ingresar.'
+        result.textContent='Sesión vencida. Volvé a ingresar desde arriba.'
+      }else if(r.ok) result.textContent='Catálogo publicado. Los cambios pueden tardar un minuto en aparecer.'
+      else throw Error()
+    }catch{result.textContent='No se pudo publicar. Revisá la conexión e intentá de nuevo.'}
+    finally{button.disabled=false}
+  }
+  async function init(){
+    try{
+      const {clientId}=await (await fetch(endpoint)).json()
+      if(!clientId) throw Error()
+      const script=document.createElement('script')
+      script.src='https://accounts.google.com/gsi/client'
+      script.onload=()=>{
+        const id=(window as any).google.accounts.id
+        id.initialize({client_id:clientId,callback:start})
+        id.renderButton(login,{theme:'outline',size:'large',locale:'es'})
+        status.textContent='Ingresá con tu cuenta de Google autorizada.'
+      }
+      script.onerror=()=>status.textContent='No se pudo cargar Google. Recargá la página.'
+      document.head.append(script)
+    }catch{status.textContent='El acceso administrativo todavía no está disponible.'}
+  }
+  init()
+</script>

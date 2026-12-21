@@ -1,47 +1,17 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidad | DescargaYa</title>
-  <meta name="robots" content="noindex, follow">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=46b7d3c4">
-</head>
-<body class="legal-body">
-
-  <!-- Header simplificado para páginas legales -->
-  <header class="legal-header">
-    <div class="container legal-header-container">
-      <a href="index.html" class="logo">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="38" height="29" style="flex-shrink: 0;">
-          <defs>
-            <linearGradient id="cloud-grad-legal" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#5eb5ff" />
-              <stop offset="100%" stop-color="#357ae8" />
-            </linearGradient>
-          </defs>
-          <path d="M85,65 C95.5,65 104,56.5 104,46 C104,36.5 97,28.5 87.5,27.2 C84.8,15.8 74.6,7 62.5,7 C51.3,7 41.7,14.4 38.5,24.7 C28.5,25.8 21,34.3 21,44.5 C21,55.8 30.2,65 41.5,65 Z" fill="url(#cloud-grad-legal)" />
-          <path d="M62.5,18 L62.5,40 M51,34 L62.5,46.5 L74,34" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        DescargaYa
-      </a>
-      <a href="index.html" class="btn btn-secondary btn-sm">Volver al inicio</a>
-    </div>
-  </header>
-
-  <!-- Contenedor de contenido legal -->
-  <main class="container">
-    <article class="legal-container">
+---
+import Layout from '../Layout.astro'
+---
+<Layout title="Política de Privacidad | DescargaYa">
+  <article class="legal-container">
       <h1 class="legal-title">Política de privacidad</h1>
       <p class="legal-meta">Última actualización: 3 de julio de 2026</p>
-      
+
       <p class="legal-intro">
         Los datos proporcionados, como nombre, correo electrónico, teléfono o mensaje de consulta, se utilizan únicamente para gestionar consultas, compras, accesos, pagos y soporte. No vendemos ni compartimos información personal con terceros, salvo cuando sea necesario para procesar pagos, entregar productos o cumplir obligaciones legales.
       </p>
 
       <section class="legal-section">
-        <h3>1. Datos que podemos recopilar</h3>
+        <h2>1. Datos que podemos recopilar</h2>
         <p>
           En el transcurso de tu interacción con DescargaYa a través de nuestro sitio web, WhatsApp o correo electrónico, recopilamos los siguientes datos de carácter personal de manera directa:
         </p>
@@ -53,7 +23,7 @@
       </section>
 
       <section class="legal-section">
-        <h3>2. Uso de la información</h3>
+        <h2>2. Uso de la información</h2>
         <p>
           Utilizamos la información personal recolectada exclusivamente con el fin de proveer nuestros servicios. Las finalidades principales de su uso son:
         </p>
@@ -67,14 +37,14 @@
       </section>
 
       <section class="legal-section">
-        <h3>3. Protección de datos</h3>
+        <h2>3. Protección de datos</h2>
         <p>
           Implementamos medidas de seguridad técnicas y administrativas estándar en el mercado para salvaguardar tu información contra accesos no autorizados, pérdidas, alteraciones o divulgaciones indebidas. Tus datos están protegidos en sistemas de almacenamiento seguros y el acceso está restringido únicamente al personal necesario para procesar tu orden de compra y dar soporte.
         </p>
       </section>
 
       <section class="legal-section">
-        <h3>4. Terceros necesarios para pagos o entrega</h3>
+        <h2>4. Terceros necesarios para pagos o entrega</h2>
         <p>
           No vendemos, alquilamos ni comercializamos tus datos personales con fines publicitarios de ningún tipo. Sin embargo, para poder operar, compartimos información indispensable con ciertos proveedores de servicios informáticos externos que actúan en calidad de encargados de tratamiento:
         </p>
@@ -86,7 +56,7 @@
       </section>
 
       <section class="legal-section">
-        <h3>5. Contacto</h3>
+        <h2>5. Contacto</h2>
         <p>
           Si querés ejercer tus derechos de acceso, rectificación, limitación o supresión de tus datos personales almacenados en nuestros sistemas, podés contactarnos por los siguientes medios oficiales:
         </p>
@@ -96,9 +66,6 @@
           <li>Ubicación: Comodoro Rivadavia, Chubut, Argentina</li>
         </ul>
       </section>
-      
-    </article>
-  </main>
 
-</body>
-</html>
+    </article>
+</Layout>

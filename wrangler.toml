@@ -1,0 +1,7 @@
+name = "descargaya"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-07-03"
+
+[[kv_namespaces]]
+binding = "CATALOG"
+id = "a8beb89997d1444e9be108aded882013"

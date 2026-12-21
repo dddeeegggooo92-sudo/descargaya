@@ -1,0 +1,97 @@
+---
+import Layout from '../Layout.astro'
+import { ArrowRight, ArrowUpRight, Plus, MessageCircle, Mail, CloudDownload, MousePointerClick, CircleHelp, Zap, Headphones, Files } from 'lucide-astro'
+import {items, inquiry, whatsapp} from '../catalog.js'
+const faq=[
+ ['¿Los productos son físicos o digitales?', 'Todo el catálogo es digital. No hay envíos físicos ni gastos de envío.'],
+ ['¿Cómo recibo mi compra?', 'Cuando se confirma el pago, te enviamos el archivo o un enlace de descarga por correo o WhatsApp, según lo acordado.'],
+ ['¿Puedo usar los recursos desde el celular?', 'Podés leer los PDF desde el celular, la tablet o la computadora. Si elegís una plantilla editable, consultanos qué aplicación necesitás.'],
+ ['¿Qué hago si no recibo el acceso?', 'Revisá la carpeta de spam. Si el mensaje no aparece, escribinos por WhatsApp o a soporte@descargaya.link con el correo o número que usaste en la compra.'],
+ ['¿Dónde está ubicada DescargaYa?', 'Somos una tienda online de Comodoro Rivadavia, Chubut, Argentina. Atendemos a clientes de distintos países de habla hispana.']
+]
+---
+<Layout title="DescargaYa | Recursos digitales para descargar" description="Descubrí plantillas para emprender, material de estudio, recetarios y planificadores digitales. Consultá por WhatsApp y recibí tu descarga.">
+  <section id="inicio">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow"><CloudDownload size={18}/> Tienda de recursos digitales</div>
+        <h1>Ideas listas<br/>para <em>descargar.</em></h1>
+        <p>Plantillas, guías y libros digitales para aprender, organizarte y darle forma a tus proyectos.</p>
+        <div class="row">
+          <a class="btn" href="#productos">Explorar catálogo <ArrowRight size={19}/></a>
+          <a class="more" href="#como-funciona"><CircleHelp size={19}/> Cómo funciona</a>
+        </div>
+      </div>
+      <img class="cloud" src="/nube.svg" alt="" width="620" height="500" fetchpriority="high"/>
+    </div>
+  </section>
+  <div class="benefits"><div class="wrap">
+    {[[Files,'100% digital'],[Zap,'Acceso rápido'],[Headphones,'Soporte directo']].map(([Icon,label])=><span><Icon/>{label}</span>)}
+  </div></div>
+  <section class="wrap block" id="productos">
+    <div id="categorias"></div>
+    <div class="catalogTop"><h2>Explorá el catálogo</h2>
+      <div id="filters" aria-label="Filtrar por categoría" role="group" hidden></div>
+    </div>
+    <div class="cards" aria-live="polite">
+      {items.map(item=><article class="product">
+        <div class={'art '+item.art} aria-hidden="true"><div></div></div>
+        <div class="info">
+          <small>{item.category}</small>
+          <h3>{item.name}</h3><p>{item.description}</p>
+          <a href={inquiry(item.name)} target="_blank" rel="noopener">Consultar por WhatsApp <ArrowUpRight size={18}/></a>
+        </div>
+      </article>)}
+    </div>
+    <p id="empty" hidden>Estamos actualizando el catálogo. Consultanos por WhatsApp.</p>
+  </section>
+  <section id="como-funciona"><div class="wrap block">
+    <h2>Cómo funciona</h2>
+    <div class="steps">
+      {[[MousePointerClick,'Elegí tu recurso','Explorá el catálogo por categoría y elegí el material que te interesa.'],[MessageCircle,'Consultá por WhatsApp','Confirmá el precio, el formato y la forma de pago con nosotros.'],[CloudDownload,'Recibí tu descarga','Después del pago, recibís el archivo o enlace por correo o WhatsApp.']].map(([Icon,title,copy],i)=>
+      <div><span><Icon/> 0{i+1}</span><h3>{title}</h3><p>{copy}</p></div>)}
+    </div>
+  </div></section>
+  <section id="faq" class="wrap block split">
+    <h2>Preguntas frecuentes</h2>
+    <div>{faq.map(([q,a])=><details><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}</div>
+  </section>
+  <section id="contacto" class="wrap split">
+    <div><h2>¿Necesitás ayuda?</h2><p>Te atendemos de lunes a viernes de 9 a 18 h (Argentina).</p></div>
+    <div><a class="btn" href={whatsapp}><MessageCircle size={20}/> +54 297 419 7182</a><a class="more" href="mailto:soporte@descargaya.link"><Mail size={18}/> soporte@descargaya.link</a></div>
+  </section>
+</Layout>
+<script>
+  import { items, inquiry } from '../catalog.js'
+  const cards=document.querySelector('.cards')!
+  const template=cards.firstElementChild!
+  const filters=document.querySelector<HTMLElement>('#filters')!
+  function render(products:typeof items){
+    const current=filters.querySelector('[aria-pressed=true]')?.textContent
+    const buttons=['Todos',...new Set(products.map(p=>p.category))].map((label,index)=>{
+      const button=document.createElement('button')
+      button.textContent=label
+      button.setAttribute('aria-pressed',String(!index))
+      button.onclick=()=>{
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+        Array.from(cards.children).forEach((card,i)=>{(card as HTMLElement).hidden=!!index && products[i].category!==label})
+      }
+      return button
+    })
+    filters.replaceChildren(...buttons)
+    filters.hidden=products.length===0
+    document.querySelector<HTMLElement>('#empty')!.hidden=!!products.length
+    cards.replaceChildren(...products.map(p=>{
+      const card=template.cloneNode(true) as HTMLElement
+      card.querySelector('.art')!.className='art '+p.art
+      card.querySelector('small')!.textContent=p.category
+      card.querySelector('h3')!.textContent=p.name
+      card.querySelector('p')!.textContent=p.description
+      card.querySelector('a')!.href=inquiry(p.name)
+      return card
+    }))
+    if(current) buttons.slice(1).find(button=>button.textContent===current)?.click()
+  }
+  render(items)
+  fetch('/api/catalog').then(r=>r.ok?r.json():null).then(data=>{if(data?.items) render(data.items)}).catch(()=>{})
+</script>

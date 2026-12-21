@@ -1,49 +1,19 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Reembolsos | DescargaYa</title>
-  <meta name="robots" content="noindex, follow">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=46b7d3c4">
-</head>
-<body class="legal-body">
-
-  <!-- Header simplificado para páginas legales -->
-  <header class="legal-header">
-    <div class="container legal-header-container">
-      <a href="index.html" class="logo">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="38" height="29" style="flex-shrink: 0;">
-          <defs>
-            <linearGradient id="cloud-grad-legal" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#5eb5ff" />
-              <stop offset="100%" stop-color="#357ae8" />
-            </linearGradient>
-          </defs>
-          <path d="M85,65 C95.5,65 104,56.5 104,46 C104,36.5 97,28.5 87.5,27.2 C84.8,15.8 74.6,7 62.5,7 C51.3,7 41.7,14.4 38.5,24.7 C28.5,25.8 21,34.3 21,44.5 C21,55.8 30.2,65 41.5,65 Z" fill="url(#cloud-grad-legal)" />
-          <path d="M62.5,18 L62.5,40 M51,34 L62.5,46.5 L74,34" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        DescargaYa
-      </a>
-      <a href="index.html" class="btn btn-secondary btn-sm">Volver al inicio</a>
-    </div>
-  </header>
-
-  <!-- Contenedor de contenido legal -->
-  <main class="container">
-    <article class="legal-container">
+---
+import Layout from '../Layout.astro'
+---
+<Layout title="Política de Reembolsos | DescargaYa">
+  <article class="legal-container">
       <h1 class="legal-title">Política de reembolsos</h1>
       <p class="legal-meta">Última actualización: 3 de julio de 2026</p>
-      
+
       <p class="legal-intro">
         Debido a la naturaleza digital de los productos, las solicitudes de reembolso se evaluarán caso por caso. Si hubo un problema técnico de acceso o entrega, el usuario puede contactar a <a href="mailto:soporte@descargaya.link" style="color: var(--primary-color); font-weight: 600;">soporte@descargaya.link</a> o por WhatsApp al <a href="https://wa.me/542974197182" style="color: var(--primary-color); font-weight: 600;">+54 297 419 7182</a> para recibir asistencia inmediata.
       </p>
 
       <section class="legal-section">
-        <h3>1. Naturaleza digital del producto</h3>
+        <h2>1. Naturaleza digital del producto</h2>
         <p>
-          Al adquirir recursos descargables (plantillas, recetarios, ebooks, guías, etc.) en DescargaYa, se realiza una transferencia de propiedad intangible de forma inmediata e irrevocable. 
+          Al adquirir recursos descargables (plantillas, recetarios, ebooks, guías, etc.) en DescargaYa, se realiza una transferencia de propiedad intangible de forma inmediata e irrevocable.
         </p>
         <p>
           Dado que los productos digitales no pueden ser "devueltos" físicamente una vez descargados o guardados por el usuario, <strong>no se ofrecen reembolsos automáticos por motivos de arrepentimiento de compra</strong>, incompatibilidad de software externo no declarada o desinterés posterior en el material. Te recomendamos leer detalladamente la descripción del producto destacado antes de realizar tu compra.
@@ -51,7 +21,7 @@
       </section>
 
       <section class="legal-section">
-        <h3>2. Problemas de acceso y descarga</h3>
+        <h2>2. Problemas de acceso y descarga</h2>
         <p>
           Nos comprometemos a garantizar que recibas los archivos correspondientes a tu transacción. Si experimentás inconvenientes técnicos, tales como:
         </p>
@@ -66,7 +36,7 @@
       </section>
 
       <section class="legal-section">
-        <h3>3. Evaluación de solicitudes</h3>
+        <h2>3. Evaluación de solicitudes</h2>
         <p>
           Si considerás que tu situación justifica un reembolso por causas excepcionales (como por ejemplo, cobros duplicados en la pasarela de pagos o entrega de un archivo completamente diferente al solicitado), evaluaremos tu caso de manera manual, justa y personalizada.
         </p>
@@ -81,7 +51,7 @@
       </section>
 
       <section class="legal-section">
-        <h3>4. Plazos de respuesta</h3>
+        <h2>4. Plazos de respuesta</h2>
         <p>
           Una vez recibida tu solicitud por correo electrónico (<a href="mailto:soporte@descargaya.link">soporte@descargaya.link</a>) o WhatsApp, te responderemos en un plazo máximo de <strong>24 a 48 horas hábiles</strong>.
         </p>
@@ -91,7 +61,7 @@
       </section>
 
       <section class="legal-section">
-        <h3>5. Contacto y soporte</h3>
+        <h2>5. Contacto y soporte</h2>
         <p>
           Para iniciar una consulta sobre reembolsos o devoluciones excepcionales, escribinos por favor a nuestros canales de atención:
         </p>
@@ -101,9 +71,6 @@
           <li>Ciudad de origen: Comodoro Rivadavia, Chubut, Argentina</li>
         </ul>
       </section>
-      
-    </article>
-  </main>
 
-</body>
-</html>
+    </article>
+</Layout>
