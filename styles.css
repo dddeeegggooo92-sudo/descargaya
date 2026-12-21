@@ -8,25 +8,22 @@
 /* Variables de Diseño (Custom Properties) */
 :root {
   /* Paleta de Colores Principal */
-  --primary-color: #4f46e5;       /* Indigo */
-  --primary-hover: #4338ca;       /* Indigo Oscuro */
-  --secondary-color: #06b6d4;     /* Cyan */
-  --secondary-hover: #0891b2;
-  --accent-color: #7c3aed;        /* Violeta */
-  --accent-light: #e0e7ff;        /* Indigo ultra-claro */
-  
-  /* Gradientes */
-  --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
-  --gradient-subtle: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-  --gradient-glow: linear-gradient(135deg, rgba(79, 70, 229, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
-
-  /* Fondos y Textos */
-  --bg-body: #f8fafc;             /* Gris muy claro / Slate 50 */
-  --bg-card: #ffffff;             /* Blanco */
-  --text-dark: #0f172a;           /* Slate 900 */
-  --text-muted: #475569;         /* Slate 600 */
-  --text-light: #64748b;         /* Slate 500 */
-  --border-color: #e2e8f0;       /* Slate 200 */
+  --logo-sky: #5eb5ff;
+  --logo-blue: #357ae8;
+  --primary-color: #1854a4;
+  --accent-color: #2468c6;
+  --accent-light: #e2efff;
+  --secondary-color: var(--logo-sky);
+  --bg-body: #f3f8ff;
+  --text-dark: #142f50;
+  --text-muted: #405d79;
+  --text-light: #506b87;
+  --border-color: #d1e2f4;
+  --gradient-brand: linear-gradient(135deg, var(--logo-sky), var(--logo-blue));
+  --gradient-glow: linear-gradient(135deg, #5eb5ff26, #357ae80d);
+  --shadow-glow: 0 10px 30px -10px #357ae857;
+  --gradient-primary: linear-gradient(135deg, #8ed2ff, var(--logo-sky));
+  --bg-card: #ffffff;
   --white: #ffffff;
 
   /* Sombras Modernas */
@@ -34,7 +31,6 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  --shadow-glow: 0 10px 30px -10px rgba(79, 70, 229, 0.3);
 
   /* Redondeado de Esquinas */
   --radius-sm: 8px;
@@ -247,13 +243,13 @@ header:not(.scrolled) {
 
 .btn-primary {
   background: var(--gradient-primary);
-  color: var(--white);
+  color: var(--text-dark);
   box-shadow: var(--shadow-glow);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.4);
+  box-shadow: 0 12px 24px -6px #357ae866;
 }
 
 .btn-secondary {
@@ -270,15 +266,16 @@ header:not(.scrolled) {
 }
 
 .btn-whatsapp {
-  background-color: #25d366;
-  color: var(--white);
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  background-color: var(--accent-light);
+  color: var(--primary-color);
+  border: 1px solid #8ebdf4;
 }
 
 .btn-whatsapp:hover {
-  background-color: #20ba5a;
+  background-color: #cfe6ff;
+  border-color: var(--primary-color);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+  box-shadow: var(--shadow-glow);
 }
 
 .btn-sm {
@@ -314,7 +311,7 @@ header:not(.scrolled) {
    ========================================================================== */
 .hero-section {
   padding: 160px 0 100px 0;
-  background: radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.08) 0%, rgba(79, 70, 229, 0.05) 50%, transparent 100%);
+  background: radial-gradient(ellipse at 80% 18%, #5eb5ff36, #e5f2ff 48%, var(--bg-body) 85%);
   position: relative;
 }
 
@@ -326,7 +323,7 @@ header:not(.scrolled) {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  background: var(--gradient-primary);
+  background: var(--gradient-brand);
   filter: blur(100px);
   opacity: 0.15;
   z-index: 0;
@@ -351,7 +348,7 @@ header:not(.scrolled) {
 }
 
 .hero-content h1 span {
-  background: var(--gradient-primary);
+  background: linear-gradient(115deg, var(--primary-color), var(--logo-blue));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -387,7 +384,7 @@ header:not(.scrolled) {
   left: 0;
   width: 100%;
   height: 4px;
-  background: var(--gradient-primary);
+  background: var(--gradient-brand);
 }
 
 .hero-card-title {
@@ -599,7 +596,7 @@ header:not(.scrolled) {
   top: 0;
   width: 4px;
   height: 100%;
-  background: var(--gradient-primary);
+  background: var(--gradient-brand);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -682,7 +679,7 @@ header:not(.scrolled) {
   width: 72px;
   height: 72px;
   background: var(--gradient-primary);
-  color: var(--white);
+  color: var(--text-dark);
   font-family: var(--font-title);
   font-size: 1.5rem;
   font-weight: 800;
@@ -698,7 +695,7 @@ header:not(.scrolled) {
 
 .step-card:hover .step-number {
   transform: scale(1.1);
-  box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+  box-shadow: 0 0 20px #357ae866;
 }
 
 .step-card h3 {
@@ -979,10 +976,10 @@ header:not(.scrolled) {
    FOOTER
    ========================================================================== */
 footer {
-  background-color: #0f172a;       /* Slate 900 */
-  color: #94a3b8;                 /* Slate 400 */
+  background-color: #122e50;
+  color: #b9d0ea;
   padding: 80px 0 40px 0;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #315579;
 }
 
 .footer-grid {
@@ -1042,7 +1039,7 @@ footer {
 }
 
 .footer-bottom {
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #315579;
   padding-top: 40px;
   display: flex;
   justify-content: space-between;
