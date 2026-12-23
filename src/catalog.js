@@ -1,3 +1,4 @@
+/** @type {Array<{name:string, category:string, description:string, art:string, price?:string}>} */
 export const items = [
   {name:'Plantillas para emprendedores', category:'Negocios', description:'Llevá el registro de ventas, clientes y tareas de tu negocio con plantillas editables.', art:'ventas'},
   {name:'Recetario digital práctico', category:'Cocina', description:'Elegí entre recetas saludables y tradicionales y seguí los pasos desde tu celular.', art:'recetas'},
@@ -5,4 +6,4 @@ export const items = [
   {name:'Kit de organización digital', category:'Productividad', description:'Planificá tu semana, ordená proyectos y seguí tus metas con planificadores en PDF.', art:'agenda'}
 ]
 export const whatsapp='https://wa.me/542974197182'
-export const inquiry=name=>whatsapp+'?text='+encodeURIComponent('¡Hola! Quiero consultar el precio y cómo recibir «'+name+'».')
+export const inquiry=name=>whatsapp+'?text='+encodeURIComponent('¡Hola! Quiero confirmar el precio y la forma de pago para comprar «'+name+'».')

@@ -10,10 +10,10 @@ svg{flex-shrink:0}
 .bar,.row,nav,.catalogTop{display:flex;align-items:center;gap:32px}
 header{position:sticky;top:0;background:#ffffffef;backdrop-filter:blur(18px);z-index:10;border-bottom:1px solid var(--line)}
 .bar{min-height:78px;font-size:14px;font-weight:700}
-.logo,.contact,.btn,.more,.eyebrow,.product a,.benefits span,.steps span{display:inline-flex;align-items:center;gap:9px;font-weight:800}
+.logo,.contact,.btn,.more,.eyebrow,.product a,.steps span{display:inline-flex;align-items:center;gap:9px;font-weight:800}
 .logo{margin-right:auto;gap:0;letter-spacing:-1.3px;font-size:25px}
 .logo img{margin-right:7px}
-.logo span,nav a:hover,footer a:hover,.more:hover,.product a,.benefits svg{color:var(--blue)}
+.logo span,nav a:hover,footer a:hover,.more:hover,.product a{color:var(--blue)}
 .contact,.btn{padding:15px 23px;border-radius:13px;transition:.2s;justify-content:center}
 .contact{background:#e9f5ff;color:#135eae;padding:12px 19px}
 .contact:hover{background:#d5ebff}
@@ -32,10 +32,16 @@ p,.legal-container li{line-height:1.65;color:var(--muted)}
 .hero p{max-width:490px;font-size:clamp(17px,1.5vw,20px);font-weight:500}
 .row{margin-top:30px;font-size:15px;flex-wrap:wrap;gap:22px}
 .cloud{width:106%;height:auto;margin-left:-2%}
-.benefits{border-block:1px solid var(--line)}
-.benefits .wrap{display:flex;padding:25px 0}
-.benefits span{flex:1;justify-content:center;font-size:15px}
-.benefits span+span{border-left:1px solid var(--line)}
+.formats{border-block:1px solid var(--line)}
+.formats .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:30px 0;gap:32px}
+.formats article{display:flex;gap:14px}
+.formats svg{flex:none;color:var(--blue);background:var(--ice);padding:10px;box-sizing:content-box;border-radius:14px}
+.formats h2{font-size:21px;margin:0 0 4px}
+.formats article:not(:first-child) small{color:#576783}
+.formats p{font-size:14px;margin-top:7px}
+#faq .more{margin-top:18px;font-size:14px}
+.price{margin-top:auto;margin-bottom:10px}
+@media(max-width:900px){.formats .wrap{grid-template-columns:1fr;gap:24px}}
 .block{padding-block:76px}
 h2{font-size:clamp(31px,3.2vw,43px)}
 .catalogTop{justify-content:space-between;flex-wrap:wrap;margin-bottom:32px;gap:20px}
@@ -50,7 +56,7 @@ h2{font-size:clamp(31px,3.2vw,43px)}
 .info{padding:22px;display:flex;flex:1;flex-direction:column;overflow-wrap:anywhere}
 h3{font-size:22px;letter-spacing:-.035em;line-height:1.25;margin:9px 0 12px}
 .info p{font-size:15px;margin-bottom:24px}
-.product a{margin-top:auto;font-size:14px;justify-content:space-between}
+.product a{font-size:14px;justify-content:space-between}
 .art{height:188px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(125deg,var(--light),var(--base));position:relative;isolation:isolate}
 .art:before,.art:after{content:'';position:absolute;z-index:-1;width:200px;aspect-ratio:1;border:1px solid #ffffff90;border-radius:50%;box-shadow:0 0 0 16px #ffffff2b,0 0 0 32px #ffffff26;right:-90px;top:-100px}
 .art:after{left:-90px;top:120px}
@@ -121,8 +127,8 @@ footer{margin-top:52px}
 }
 @media(max-width:580px){
  .cards{grid-template-columns:1fr}
- .benefits span{flex-direction:column;font-size:11px}
- .benefits .wrap{padding:18px 0;width:100%}
+
+
  .logo{font-size:21px}
  .logo img{width:34px;margin-right:4px}
  .contact{font-size:13px;padding:9px 11px}

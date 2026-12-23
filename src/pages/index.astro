@@ -1,8 +1,15 @@
 ---
 import Layout from '../Layout.astro'
-import { ArrowRight, ArrowUpRight, Plus, MessageCircle, Mail, CloudDownload, MousePointerClick, CircleHelp, Zap, Headphones, Files } from 'lucide-astro'
+import { ArrowRight, ArrowUpRight, Plus, MessageCircle, Mail, CloudDownload, MousePointerClick, CircleHelp, MonitorPlay, LayoutGrid, Files } from 'lucide-astro'
 import {items, inquiry, whatsapp} from '../catalog.js'
+const formats=[
+  {icon:Files,name:'Descargables',status:'Pago único',copy:'Plantillas, guías y libros para guardar en tus dispositivos.'},
+  {icon:MonitorPlay,name:'Suscripciones',status:'En proyecto',copy:'Acceso periódico a colecciones de archivos y videos.'},
+  {icon:LayoutGrid,name:'Aplicaciones',status:'En proyecto',copy:'Herramientas digitales para organizar tareas y proyectos.'}
+]
 const faq=[
+ ['¿Hay cobros mensuales?', 'Las compras actuales son de pago único. No hay renovaciones automáticas ni suscripciones activas. Cuando haya planes disponibles, podrás consultar el precio, la frecuencia de cobro y cómo cancelar antes de suscribirte.'],
+ ['¿Cómo solicito un reembolso?', 'Escribinos a soporte@descargaya.link con el comprobante, tus datos de contacto y el motivo de la solicitud. Te respondemos en un plazo de 24 a 48 horas hábiles.'],
  ['¿Los productos son físicos o digitales?', 'Todo el catálogo es digital. No hay envíos físicos ni gastos de envío.'],
  ['¿Cómo recibo mi compra?', 'Cuando se confirma el pago, te enviamos el archivo o un enlace de descarga por correo o WhatsApp, según lo acordado.'],
  ['¿Puedo usar los recursos desde el celular?', 'Podés leer los PDF desde el celular, la tablet o la computadora. Si elegís una plantilla editable, consultanos qué aplicación necesitás.'],
@@ -10,13 +17,13 @@ const faq=[
  ['¿Dónde está ubicada DescargaYa?', 'Somos una tienda online de Comodoro Rivadavia, Chubut, Argentina. Atendemos a clientes de distintos países de habla hispana.']
 ]
 ---
-<Layout title="DescargaYa | Recursos digitales para descargar" description="Descubrí plantillas para emprender, material de estudio, recetarios y planificadores digitales. Consultá por WhatsApp y recibí tu descarga.">
+<Layout title="DescargaYa | Productos y servicios digitales" description="Comprá plantillas, guías y libros digitales con un solo pago. Conocé también nuestros proyectos de suscripciones y aplicaciones.">
   <section id="inicio">
     <div class="wrap hero">
       <div>
-        <div class="eyebrow"><CloudDownload size={18}/> Tienda de recursos digitales</div>
-        <h1>Ideas listas<br/>para <em>descargar.</em></h1>
-        <p>Plantillas, guías y libros digitales para aprender, organizarte y darle forma a tus proyectos.</p>
+        <div class="eyebrow"><CloudDownload size={18}/> Productos y servicios digitales</div>
+        <h1>Un mundo de<br/><em>posibilidades</em><br/>digitales.</h1>
+        <p>Descargá plantillas, guías y libros para aprender, organizarte y darle forma a tus proyectos.</p>
         <div class="row">
           <a class="btn" href="#productos">Explorar catálogo <ArrowRight size={19}/></a>
           <a class="more" href="#como-funciona"><CircleHelp size={19}/> Cómo funciona</a>
@@ -25,12 +32,17 @@ const faq=[
       <img class="cloud" src="/nube.svg" alt="" width="620" height="500" fetchpriority="high"/>
     </div>
   </section>
-  <div class="benefits"><div class="wrap">
-    {[[Files,'100% digital'],[Zap,'Acceso rápido'],[Headphones,'Soporte directo']].map(([Icon,label])=><span><Icon/>{label}</span>)}
-  </div></div>
+  <section class="formats" aria-label="Productos y servicios">
+    <div class="wrap">
+      {formats.map(({icon:Icon,name,status,copy})=><article>
+        <Icon size={24} aria-hidden="true"/>
+        <div><h2>{name}</h2><small>{status}</small><p>{copy}</p></div>
+      </article>)}
+    </div>
+  </section>
   <section class="wrap block" id="productos">
     <div id="categorias"></div>
-    <div class="catalogTop"><h2>Explorá el catálogo</h2>
+    <div class="catalogTop"><h2>Descargables disponibles</h2>
       <div id="filters" aria-label="Filtrar por categoría" role="group" hidden></div>
     </div>
     <div class="cards" aria-live="polite">
@@ -39,7 +51,8 @@ const faq=[
         <div class="info">
           <small>{item.category}</small>
           <h3>{item.name}</h3><p>{item.description}</p>
-          <a href={inquiry(item.name)} target="_blank" rel="noopener">Consultar por WhatsApp <ArrowUpRight size={18}/></a>
+          <strong class="price">{item.price || "Precio a consultar"}</strong>
+          <a href={inquiry(item.name)} target="_blank" rel="noopener">Comprar por WhatsApp <ArrowUpRight size={18}/></a>
         </div>
       </article>)}
     </div>
@@ -48,7 +61,7 @@ const faq=[
   <section id="como-funciona"><div class="wrap block">
     <h2>Cómo funciona</h2>
     <div class="steps">
-      {[[MousePointerClick,'Elegí tu recurso','Explorá el catálogo por categoría y elegí el material que te interesa.'],[MessageCircle,'Consultá por WhatsApp','Confirmá el precio, el formato y la forma de pago con nosotros.'],[CloudDownload,'Recibí tu descarga','Después del pago, recibís el archivo o enlace por correo o WhatsApp.']].map(([Icon,title,copy],i)=>
+      {[[MousePointerClick,'Elegí tu recurso','Explorá el catálogo por categoría y elegí el material que te interesa.'],[MessageCircle,'Consultá por WhatsApp','Confirmá el importe, la moneda, el formato y el medio de pago antes de comprar.'],[CloudDownload,'Accedé a tu producto','Una vez confirmado el pago, te enviamos el archivo o enlace por correo o WhatsApp. La entrega manual puede demorar hasta 48 horas hábiles.']].map(([Icon,title,copy],i)=>
       <div><span><Icon/> 0{i+1}</span><h3>{title}</h3><p>{copy}</p></div>)}
     </div>
   </div></section>
@@ -87,6 +100,7 @@ const faq=[
       card.querySelector('small')!.textContent=p.category
       card.querySelector('h3')!.textContent=p.name
       card.querySelector('p')!.textContent=p.description
+      card.querySelector('.price')!.textContent=p.price || 'Precio a consultar'
       card.querySelector('a')!.href=inquiry(p.name)
       return card
     }))

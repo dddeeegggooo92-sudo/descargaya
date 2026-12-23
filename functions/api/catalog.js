@@ -18,7 +18,8 @@ export async function authorized(request,env,jwks=keys){
 
 export function valid(products){
   return Array.isArray(products) && products.length<=100 && products.every(p=>
-    p && Object.keys(p).length===4 &&
+    p && Object.keys(p).every(key=>['name','category','art','description','price'].includes(key)) &&
+    (p.price===undefined || (typeof p.price==='string' && p.price.length<=32)) &&
     ['ventas','agenda','recetas','libros'].includes(p.art) &&
     [['name',90],['category',30],['description',400]].every(([key,len])=>
       typeof p[key]==='string' && p[key].trim() && p[key].length<=len))
