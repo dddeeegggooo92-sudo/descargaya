@@ -26,6 +26,13 @@ test('Editor con servicios simulados',async({page})=>{
   await page.getByText('Quitar producto').click()
   await expect(page.locator('fieldset')).toHaveCount(0)
 })
+test('La portada conserva el diseño sin hojas de estilo externas',async({page})=>{
+  await page.route('**/*',route=>route.request().resourceType()==='stylesheet' ? route.abort() : route.continue())
+  await page.goto(base)
+  await expect(page.locator('.hero')).toHaveCSS('display','grid')
+  await expect(page.locator('.formats .wrap')).toHaveCSS('display','grid')
+  await expect(page.locator('#toggle')).toBeHidden()
+})
 test('Catálogo, navegación y acceso',async({page,request})=>{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
